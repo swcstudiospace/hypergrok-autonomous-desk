@@ -1,0 +1,19 @@
+{
+  "name": "hypergrok",
+  "version": "2.4.0",
+  "description": "Autonomous Hyperliquid trading desk roles and skills for Grok Bot and Grok Build.",
+  "author": {
+    "name": "SWC Studio",
+    "url": "https://github.com/swcstudiospace"
+  },
+  "homepage": "https://github.com/swcstudiospace/hypergrok-autonomous-desk",
+  "repository": "https://github.com/swcstudiospace/hypergrok-autonomous-desk",
+  "license": "MIT",
+  "keywords": [
+    "hyperliquid",
+    "trading-desk",
+    "autonomous",
+    "agents",
+    "grok-bot"
+  ]
+}

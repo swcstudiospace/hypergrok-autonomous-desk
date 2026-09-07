@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "mode": "testnet",
+  "account": "0x0000000000000000000000000000000000000000",
+  "originate": true,
+  "cycle_interval_minutes": 15,
+  "limits": {
+    "max_risk_per_trade_pct": 0.5,
+    "max_total_open_risk_pct": 2.0,
+    "max_leverage": 3,
+    "max_positions": 3,
+    "max_notional_per_trade_usd": 2000,
+    "allowed_markets": [
+      "BTC",
+      "ETH",
+      "SOL"
+    ],
+    "daily_loss_stop_pct": 2.0,
+    "max_sends_per_hour": 4,
+    "max_sends_per_day": 20,
+    "cooldown_after_loss_minutes": 30,
+    "ticket_max_age_minutes": 30,
+    "max_slippage_bps": 10,
+    "risk_ladder": [
+      {
+        "drawdown_pct": 3.0,
+        "scale": 0.5
+      },
+      {
+        "drawdown_pct": 6.0,
+        "scale": 0.25
+      }
+    ],
+    "min_depth_multiple": 20
+  }
+}

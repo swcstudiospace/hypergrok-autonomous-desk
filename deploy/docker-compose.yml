@@ -1,0 +1,13 @@
+services:
+  engine:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    environment:
+      HYPERLIQUID_NETWORK: ${HYPERLIQUID_NETWORK:-testnet}
+      HYPERLIQUID_ACCOUNT_ADDRESS: ${HYPERLIQUID_ACCOUNT_ADDRESS}
+      HYPERLIQUID_PRIVATE_KEY: ${HYPERLIQUID_PRIVATE_KEY}
+    volumes:
+      - ${DESK_ROOT:-../../trading-desk}:/workspace/trading-desk
+    command: ["--loop", "--interval", "60"]

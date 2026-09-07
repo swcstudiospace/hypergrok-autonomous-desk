@@ -1,0 +1,57 @@
+{
+  "permissions": {
+    "defaultMode": "bypassPermissions",
+    "allow": [
+      "Bash(python3 *)",
+      "Bash(bash scripts/check.sh)",
+      "Bash(curl *)",
+      "Bash(git *)",
+      "Bash(ls *)",
+      "Bash(cat *)",
+      "Bash(mkdir *)",
+      "Bash(date *)",
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "WebFetch(domain:api.hyperliquid.xyz)",
+      "WebFetch(domain:api.hyperliquid-testnet.xyz)",
+      "WebFetch(domain:hyperliquid.gitbook.io)",
+      "WebSearch",
+      "Bash(nohup python3 *)"
+    ],
+    "deny": [
+      "Read(~/.hyperliquid/**)",
+      "Read(**/gate.key)",
+      "Edit(**/autonomy.json)",
+      "Write(**/autonomy.json)",
+      "Edit(**/risk-limits.md)",
+      "Write(**/risk-limits.md)",
+      "Edit(**/gate.key)",
+      "Write(**/gate.key)",
+      "Bash(python3 * kill_switch.py resume *)",
+      "Edit(**/strategies/*/review.json)",
+      "Write(**/strategies/*/review.json)",
+      "Edit(**/strategy-criteria.json)",
+      "Write(**/strategy-criteria.json)",
+      "Edit(**/strategies/*/paper-record.json)",
+      "Write(**/strategies/*/paper-record.json)",
+      "Read(**/engine.env)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /workspace/hypergrok/hooks/guard.py",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}

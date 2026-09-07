@@ -1,0 +1,20 @@
+[Unit]
+Description=HyperGrok systematic strategy engine
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=hypergrok
+WorkingDirectory=/workspace/trading-desk
+EnvironmentFile=/etc/hypergrok/engine.env
+ExecStart=/usr/bin/python3 /workspace/hypergrok/scripts/strategy_engine.py --desk-root /workspace/trading-desk --loop --interval 60
+Restart=always
+RestartSec=15
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/workspace/trading-desk
+
+[Install]
+WantedBy=multi-user.target

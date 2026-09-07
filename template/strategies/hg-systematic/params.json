@@ -1,0 +1,28 @@
+{
+  "mom_fast_hours": 48,
+  "mom_slow_hours": 168,
+  "mr_ema_hours": 24,
+  "atr_hours": 24,
+  "vol_span_hours": 48,
+  "carry_lookback_hours": 72,
+  "weights": {
+    "momentum": 0.5,
+    "carry": 0.3,
+    "reversion": 0.2
+  },
+  "entry_threshold": 1.0,
+  "exit_threshold": 0.0,
+  "stop_atr_multiple": 3.0,
+  "max_hold_hours": 168,
+  "min_hold_hours": 24,
+  "decision_interval_hours": 4,
+  "target_daily_vol_pct": 1.0,
+  "regime_vol_percentile_cut": 0.85,
+  "regime_trend_hours": 96,
+  "min_bars": 200,
+  "execution_style": "maker-first",
+  "maker_offset_bps": 1.0,
+  "maker_wait_s": 45,
+  "maker_fee": 0.00015,
+  "maker_fill_rate": 0.5
+}

@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "history_hours": 5000,
+  "universe_top": 20,
+  "initial_equity": 10000,
+  "min_trades": 40,
+  "min_days": 120,
+  "min_profit_factor": 1.1,
+  "max_drawdown_pct": 15.0,
+  "max_fee_load_pct": 5.0,
+  "out_of_sample_min_return_pct": 0.0,
+  "perturbations": {
+    "weights_tilt": [
+      -0.2,
+      0.2
+    ],
+    "entry_threshold_shift": [
+      -0.25,
+      0.25
+    ],
+    "stop_atr_scale": [
+      0.75,
+      1.25
+    ]
+  },
+  "perturbation_max_loss_pct": -10.0,
+  "perturbation_min_fraction_positive": 0.5,
+  "recent_window_days": 30,
+  "recent_min_return_pct": -5.0,
+  "paper": {
+    "min_trades": 20,
+    "min_days": 7,
+    "max_drawdown_multiple_of_backtest": 1.5,
+    "win_rate_tolerance_pct": 15.0,
+    "hold_hours_tolerance_pct": 50.0,
+    "stop_rate_tolerance_pct": 20.0
+  },
+  "long_history": {
+    "bar_hours": 4,
+    "bars": 5000,
+    "min_return_pct": 0.0,
+    "max_drawdown_pct": 25.0
+  },
+  "wide_universe": {
+    "top": 40,
+    "min_return_pct": 0.0,
+    "min_day_volume_usd": 5000000,
+    "min_open_interest_usd": 10000000
+  },
+  "universe_floors": {
+    "min_day_volume_usd": 5000000,
+    "min_open_interest_usd": 10000000
+  }
+}

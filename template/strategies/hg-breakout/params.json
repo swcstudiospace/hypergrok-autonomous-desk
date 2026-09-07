@@ -1,0 +1,15 @@
+{
+  "weights": {"momentum": 0.3, "carry": 0.0, "reversion": 0.0, "breakout": 0.7, "oi_change": 0.0},
+  "breakout_hours": 168,
+  "mom_fast_hours": 48,
+  "mom_slow_hours": 168,
+  "entry_threshold": 1.0,
+  "exit_threshold": 0.0,
+  "stop_atr_multiple": 2.5,
+  "min_hold_hours": 24,
+  "max_hold_hours": 120,
+  "decision_interval_hours": 4,
+  "execution_style": "maker-first",
+  "maker_offset_bps": 0.5,
+  "maker_wait_s": 30
+}

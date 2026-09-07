@@ -1,0 +1,36 @@
+{
+  "name": "hypergrok",
+  "description": "Autonomous Hyperliquid trading desk for Grok Build",
+  "owner": {
+    "name": "SWC Studio"
+  },
+  "plugins": [
+    {
+      "name": "hypergrok",
+      "description": "Turn Grok Build into an autonomous 7-role Hyperliquid trading desk: research, risk, policy gate, execution and review.",
+      "category": "development",
+      "source": {
+        "type": "local",
+        "path": "./"
+      },
+      "homepage": "https://github.com/swcstudiospace/hypergrok-autonomous-desk",
+      "keywords": [
+        "hypergrok",
+        "hyperliquid",
+        "trading desk",
+        "grok bot",
+        "autonomous"
+      ],
+      "version": "2.4.0",
+      "author": {
+        "name": "SWC Studio"
+      },
+      "tags": [
+        "trading",
+        "hyperliquid",
+        "agents",
+        "autonomous"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+---
+description: Run one autonomous desk cycle - scan, propose, size, policy-gate, send, reconcile, journal - with no human approval. Argument is the desk root (default /workspace/trading-desk).
+argument-hint: [desk-root]
+---
+
+Run one cycle of the HyperGrok autonomous desk for the desk root `$ARGUMENTS` (use `/workspace/trading-desk` if empty). The plugin checkout is `/workspace/hypergrok`; call its scripts by absolute path.
+
+Follow `desk-autonomous-loop` exactly, playing each role as a labelled pass in this order, and stop the cycle at the first stage that cannot be completed with fresh evidence:
+
+1. **Pre-flight (Desk Lead).** `python3 /workspace/hypergrok/scripts/policy_gate.py policy --desk-root <root>` and `python3 /workspace/hypergrok/scripts/kill_switch.py status --desk-root <root>`. Read `autonomy.json`, `desk.md`, `risk-limits.md`, the last cycle summary in `journal/`, and `autonomy/heartbeat.json`. If mode is `off`, write a one-line journal entry and end. If halted, only reduce-only work continues.
+2. **Book (Risk Manager).** Read `clearinghouseState` and `frontendOpenOrders` live for the policy account on the policy network. Any open position without a resting reduce-only stop is a priority `protect` ticket before anything else.
+3. **Open orders and fills (Execution Trader).** Reconcile every `in-flight` or `responded` entry in `autonomy/sends.jsonl` that has no `.execution.json` reconciliation newer than its send; unknown results follow `desk-incident-response` playbook A and block new risk until resolved.
+4. **Engine (Desk Lead, Strategist).** Read `autonomy/engine-heartbeat.json` and the tail of `autonomy/engine.log`. If the strategy engine is `trading` or `observing` and its heartbeat is fresh, the cycle supervises per `desk-strategy-engine` section 6 and does not write tickets of its own: skip steps 5 to 9 below, run the engine checks instead, and halt the desk if the engine is silent with positions open or its state does not reconcile with the exchange. If no engine is running, continue.
+5. **Scan (Market Analyst, Research Analyst).** For each market in `limits.allowed_markets`: mid, mark, funding, OI, 24h volume, depth at 5/10/25 bps, plus anything scheduled from `research/calendar.md`. Timestamped, sourced.
+6. **Ideas (Strategist).** Evaluate every strategy in `strategies/*/RULES.md` whose `status: live` against the scan; if the policy has `originate: true`, you may also propose discretionary ideas with an explicit entry, stop and invalidation. Each idea becomes a proposal `HG-YYYYMMDD-NN` with `origin` set to `strategist:<name>` or `desk:discretionary`.
+7. **Size (Risk Manager).** For each proposal, size per `desk-risk-limits` from the live book and write both the markdown ticket under `## risk` and the JSON ticket `proposals/<id>.ticket.json` (schema in `desk-autonomy-policy`). A REJECT ends that proposal.
+8. **Gate.** `python3 /workspace/hypergrok/scripts/policy_gate.py check --desk-root <root> --ticket proposals/<id>.ticket.json`. Record the full output under `## approval`. A FAIL ends that proposal for this cycle; never edit the ticket to make it pass.
+9. **Send (Execution Trader).** Only for a PASS: `python3 /workspace/hypergrok/scripts/desk_send.py --desk-root <root> --ticket proposals/<id>.ticket.json`. One call per ticket, never retried. Copy the printed report under `## execution`, then read `proposals/<id>.execution.json` and write `## reconciliation` from the exchange record.
+10. **Journal (Trade Reviewer).** Append a cycle summary to `journal/YYYY-MM-DD.md`: what was scanned, proposed, gated (with the failed gates), sent and reconciled, every `unavailable`, and open items for the next cycle. Grade any closed trade on process and outcome separately.
+
+Rules for the whole cycle: one cycle, at most `limits.max_sends_per_hour` sends; never touch `autonomy.json`, `risk-limits.md` or anything under `autonomy/` except through the scripts; never run `kill_switch.py resume`; halt the desk yourself (`kill_switch.py halt --reason ...`) if you see an unknown send result you cannot resolve, an unprotected position you cannot protect, the daily loss stop hit, or account data that does not reconcile. End with a short plain-text summary: sends made (ids), tickets rejected (ids and gate), incidents, and the next cycle's first action.

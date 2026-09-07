@@ -1,0 +1,31 @@
+{
+  "name": "hypergrok",
+  "owner": {
+    "name": "SWC Studio"
+  },
+  "metadata": {
+    "description": "Autonomous Hyperliquid trading desk roles, skills, commands and guard for Claude Code",
+    "version": "2.4.0"
+  },
+  "plugins": [
+    {
+      "name": "hypergrok",
+      "source": "./",
+      "description": "Turn your agent into an autonomous 7-role Hyperliquid trading desk: research, risk, policy gate, execution and review.",
+      "version": "2.4.0",
+      "author": {
+        "name": "SWC Studio"
+      },
+      "homepage": "https://github.com/swcstudiospace/hypergrok-autonomous-desk",
+      "repository": "https://github.com/swcstudiospace/hypergrok-autonomous-desk",
+      "license": "MIT",
+      "keywords": [
+        "hyperliquid",
+        "trading-desk",
+        "autonomous",
+        "agents",
+        "claude-code"
+      ]
+    }
+  ]
+}

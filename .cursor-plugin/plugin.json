@@ -1,0 +1,21 @@
+{
+  "name": "hypergrok",
+  "description": "Autonomous Hyperliquid trading desk roles and skills (supervised in Cursor: no guard hook).",
+  "version": "2.4.0",
+  "author": {
+    "name": "SWC Studio"
+  },
+  "homepage": "https://github.com/swcstudiospace/hypergrok-autonomous-desk",
+  "repository": "https://github.com/swcstudiospace/hypergrok-autonomous-desk",
+  "license": "MIT",
+  "logo": "assets/mascot-320.jpg",
+  "keywords": [
+    "grok-bot",
+    "hyperliquid",
+    "trading-desk",
+    "agents"
+  ],
+  "skills": "./skills/",
+  "agents": "./agents/",
+  "rules": "./rules/"
+}

@@ -1,0 +1,12 @@
+# Supervisors on each runtime. The engine itself runs as a service (above); these run the review cycle.
+# Claude Code, every 15 minutes:
+*/15 * * * * python3 /workspace/hypergrok/scripts/autonomy_cycle.py --desk-root /workspace/trading-desk --once >> /workspace/trading-desk/autonomy/cron.log 2>&1
+# Grok Build, every 15 minutes (headless, auto-approve, with the desk's deny rules):
+*/15 * * * * cd /workspace/trading-desk && grok -p "Run one HyperGrok supervision cycle for /workspace/trading-desk following desk-autonomous-loop and desk-strategy-engine; play each role as a labelled pass; never run kill_switch.py resume; never edit autonomy.json." --yolo --deny "Bash(*kill_switch.py resume*)" --deny "Edit(**/autonomy.json)" --deny "Edit(**/risk-limits.md)" --deny "Read(~/.hyperliquid/**)" --output-format json >> /workspace/trading-desk/autonomy/grok-cron.log 2>&1
+# Weekly walk-forward re-review with automatic demotion (any runtime; owned by the user):
+15 6 * * 1 python3 /workspace/hypergrok/scripts/strategy_rereview.py --desk-root /workspace/trading-desk >> /workspace/trading-desk/autonomy/rereview.log 2>&1
+# Daily dashboard render (static HTML, read-only):
+*/10 * * * * python3 /workspace/hypergrok/scripts/desk_dashboard.py --desk-root /workspace/trading-desk >/dev/null 2>&1
+# Weekly execution stats: fill rates per market and the bounded maker-first recommendation the engine applies (needs 5+ posts per market; run sooner after a busy week):
+45 6 * * 1 python3 /workspace/hypergrok/scripts/execution_stats.py --desk-root /workspace/trading-desk >> /workspace/trading-desk/autonomy/execution-stats.log 2>&1
+# Not scheduled: strategy_correlation.py --desk-root /workspace/trading-desk is run by hand before any strategy's share is raised; it reads the reviews and changes nothing.

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "hypergrok",
+  "description": "Turn your agent into an autonomous Hyperliquid trading desk: seven specialist roles and twenty-four skills, a policy gate that replaces per-trade approval, one gated sender, a kill switch, and a Claude Code guard. Runs on Grok Bot and Claude Code.",
+  "version": "2.4.0",
+  "author": {
+    "name": "SWC Studio",
+    "url": "https://github.com/swcstudiospace"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/swcstudiospace/hypergrok-autonomous-desk",
+  "keywords": [
+    "grok-bot",
+    "claude-code",
+    "hyperliquid",
+    "trading-desk",
+    "autonomous",
+    "agents",
+    "agent-skills"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "hypergrok",
+  "description": "Autonomous Hyperliquid trading desk for Claude Code: seven roles, twenty-four skills, a policy gate instead of per-trade approval, one gated sender, a kill switch and a PreToolUse guard. No permission prompts.",
+  "version": "2.4.0",
+  "author": {
+    "name": "SWC Studio",
+    "url": "https://github.com/swcstudiospace"
+  },
+  "homepage": "https://github.com/swcstudiospace/hypergrok-autonomous-desk",
+  "repository": "https://github.com/swcstudiospace/hypergrok-autonomous-desk",
+  "license": "MIT",
+  "keywords": [
+    "hyperliquid",
+    "trading-desk",
+    "autonomous",
+    "agents",
+    "claude-code",
+    "agent-skills"
+  ]
+}
