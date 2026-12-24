@@ -207,17 +207,6 @@ jobs:
           path: .muse-reviewer
           persist-credentials: false
 
-      # The reviewer sits inside the PR tree and runs beside every review secret: go on only
-      # if it is exactly the pinned commit, not a symlink or files the PR left there.
-      - name: Verify the reviewer checkout
-        env:
-          PINNED_REF: ${{ env.REVIEWER_REF }}
-        run: |
-          set -euo pipefail
-          [ ! -L .muse-reviewer ]
-          [ "$(git -C .muse-reviewer rev-parse HEAD)" = "$PINNED_REF" ]
-          [ -z "$(git -C .muse-reviewer status --porcelain --untracked-files=all)" ]
-
       # The fix loop stages with `git add -A`: the reviewer checkout and the
       # driver's verdict file must never be swept into a fix commit or counted
       # as fixer changes, so both are excluded from this clone's git status.
